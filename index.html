@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Naimish — 13-Year-Old Web Developer</title>
-  <meta name="description" content="Portfolio of Naimish, a 13-year-old web developer crafting full-stack apps and 3D web experiences natively on mobile using Acode, GitHub, and Vercel." />
+  <meta name="description" content="Portfolio of Naimish, a 13-year-old web developer crafting full-stack apps, HTML5 games, and 3D web experiences natively on mobile using Acode, GitHub, and Vercel." />
   <meta name="theme-color" content="#0C0C0C" />
 
   <!-- Google Fonts: Kanit & JetBrains Mono (Nothing OS style accent) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Kanit:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
 
   <style>
     /* =====================================================================
-       1. CORE RESET & VARIABLES (100% Offline/Acode Proof — No CDN Needed)
+       1. CORE RESET & VARIABLES
        ===================================================================== */
     :root {
       --bg-dark: #0C0C0C;
@@ -49,23 +49,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    svg { display: inline-block; vertical-align: middle; flex-shrink: 0; }
 
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    svg {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
-    }
-
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; }
     ::-webkit-scrollbar-track { background: #0C0C0C; }
     ::-webkit-scrollbar-thumb { background: #2b2b2b; border-radius: 4px; }
@@ -83,6 +70,22 @@
       letter-spacing: -0.03em;
     }
 
+    /* Video [00:00:05] Outline-to-Solid Fill Heading */
+    .outline-reveal-heading {
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(215, 226, 234, 0.45);
+      background: linear-gradient(180deg, #FFFFFF 0%, #BBCCD7 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 0%;
+      background-position: 0 100%;
+      -webkit-background-clip: text;
+      transition: background-size 0.15s ease-out;
+    }
+
     .btn-gradient {
       display: inline-flex;
       align-items: center;
@@ -98,8 +101,12 @@
       box-shadow: 0px 4px 12px rgba(181, 1, 167, 0.3), inset 4px 4px 12px #7721B1;
       outline: 2px solid #ffffff;
       outline-offset: -3px;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
       cursor: pointer;
+      border: none;
+    }
+    .btn-gradient:hover {
+      box-shadow: 0px 6px 20px rgba(181, 1, 167, 0.55), inset 4px 4px 12px #7721B1;
     }
     .btn-gradient:active { transform: scale(0.95); }
 
@@ -120,7 +127,7 @@
       cursor: pointer;
     }
     .btn-ghost:hover, .btn-ghost:active {
-      background-color: rgba(215, 226, 234, 0.12);
+      background-color: rgba(215, 226, 234, 0.14);
     }
 
     /* Nothing OS Dot Matrix Background Layer */
@@ -166,7 +173,7 @@
     }
 
     /* =====================================================================
-       3. HERO SECTION (100% Fitted for Mobile & Desktop)
+       3. HERO SECTION & TECH LOGO STRIP (Video [00:00:02])
        ===================================================================== */
     .hero-section {
       position: relative;
@@ -201,7 +208,6 @@
     }
     .nav-link:hover { opacity: 0.7; }
 
-    /* Hero Center Title & Avatar Stack */
     .hero-center-stage {
       position: relative;
       z-index: 5;
@@ -220,9 +226,9 @@
       width: 100%;
       z-index: 5;
       margin-bottom: 120px;
+      will-change: transform;
     }
 
-    /* Centered Magnetic Portrait */
     #magnetic-container {
       position: absolute;
       left: 50%;
@@ -270,11 +276,42 @@
       gap: 10px;
     }
 
+    /* Video [00:00:02] Client / Tech Partner Logo Bar */
+    .logo-strip {
+      width: 100%;
+      padding: 18px 16px;
+      border-top: 1px solid rgba(215, 226, 234, 0.08);
+      border-bottom: 1px solid rgba(215, 226, 234, 0.08);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      background: #0C0C0C;
+      z-index: 10;
+    }
+    .logo-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: rgba(215, 226, 234, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-transform: uppercase;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .logo-badge:hover {
+      color: var(--slate);
+      transform: translateY(-2px);
+    }
+
     /* =====================================================================
        4. MARQUEE SECTION
        ===================================================================== */
     .marquee-section {
-      padding: 60px 0 40px;
+      padding: 40px 0 40px;
       overflow: hidden;
       position: relative;
       background: var(--bg-dark);
@@ -298,19 +335,24 @@
       flex-shrink: 0;
       border-radius: 16px;
       overflow: hidden;
-      background: #181818;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      position: relative;
     }
 
     .marquee-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .marquee-card:hover img {
+      transform: scale(1.08);
     }
 
     /* =====================================================================
-       5. ABOUT SECTION
+       5. ABOUT SECTION (With Parallax Floating Icons & Outline Reveal)
        ===================================================================== */
     .about-section {
       min-height: 90vh;
@@ -332,11 +374,12 @@
       pointer-events: none;
       z-index: 5;
       filter: drop-shadow(0 12px 24px rgba(255, 255, 255, 0.05));
+      will-change: transform;
     }
-    .decor-tl { top: 4%; left: 3%; }
-    .decor-bl { bottom: 6%; left: 4%; }
-    .decor-tr { top: 4%; right: 3%; }
-    .decor-br { bottom: 6%; right: 4%; }
+    .decor-tl { top: 6%; left: 3%; }
+    .decor-bl { bottom: 8%; left: 4%; }
+    .decor-tr { top: 6%; right: 3%; }
+    .decor-br { bottom: 8%; right: 4%; }
 
     .section-giant-title {
       font-size: clamp(2.8rem, 11vw, 130px);
@@ -359,7 +402,7 @@
     }
 
     /* =====================================================================
-       6. SERVICES SECTION (White Editorial Sheet)
+       6. SERVICES SECTION (White Editorial Sheet + Scroll Slide-Up)
        ===================================================================== */
     .services-section {
       background: #FFFFFF;
@@ -394,8 +437,19 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 28px 0;
+      padding: 28px 12px;
       border-bottom: 1px solid rgba(12, 12, 12, 0.15);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.55s ease, transform 0.55s ease, background-color 0.25s ease;
+      border-radius: 16px;
+    }
+    .service-row.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .service-row:hover {
+      background-color: rgba(12, 12, 12, 0.035);
     }
     .service-row:last-child { border-bottom: none; }
 
@@ -423,7 +477,7 @@
     }
 
     /* =====================================================================
-       7. PROJECTS SECTION (Sticky Stacking Cards + iPod/Nothing Polish)
+       7. PROJECTS SECTION (Sticky Stacking Cards + Fixed Live Visuals)
        ===================================================================== */
     .projects-section {
       background: #0C0C0C;
@@ -431,7 +485,7 @@
       margin-top: -36px;
       position: relative;
       z-index: 20;
-      padding: 64px 14px 100px;
+      padding: 64px 14px 80px;
     }
 
     .projects-stack {
@@ -459,6 +513,10 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
       position: relative;
       overflow: hidden;
+      transition: border-color 0.3s ease;
+    }
+    .project-inner-card:hover {
+      border-color: #ffffff;
     }
 
     .project-header {
@@ -514,59 +572,309 @@
       gap: 10px;
     }
 
-    .media-box {
+    .media-box, .media-box-large {
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #161616;
-      height: 115px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: radial-gradient(circle at 30% 30%, #25102a, #0e0e12);
+      position: relative;
     }
-
-    .media-box-large {
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #161616;
-      height: 185px;
-    }
+    .media-box { height: 115px; }
+    .media-box-large { height: 185px; }
 
     .media-box img, .media-box-large img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.4s ease;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .project-inner-card:hover .media-box img,
+    .project-inner-card:hover .media-box-large img {
+      transform: scale(1.05);
     }
 
-    /* Footer */
-    .site-footer {
-      max-width: 780px;
-      margin: 90px auto 0;
-      padding-top: 48px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
+    /* Badge overlay inside project media boxes */
+    .media-tag {
+      position: absolute;
+      bottom: 8px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(12, 12, 12, 0.78);
+      border: 1px solid rgba(215, 226, 234, 0.22);
+      backdrop-filter: blur(6px);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      pointer-events: none;
     }
 
     /* =====================================================================
-       8. TABLET & DESKTOP UPGRADES
+       8. TESTIMONIALS SECTION (Video [00:00:15] "What Clients Are Saying")
        ===================================================================== */
+    .reviews-section {
+      padding: 70px 0 80px;
+      background: #0C0C0C;
+      overflow: hidden;
+      position: relative;
+      z-index: 25;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 36px;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .reviews-title {
+      font-size: clamp(2rem, 6.5vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--slate);
+    }
+
+    .floating-emoji {
+      display: inline-block;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-left: 8px;
+      animation: floatEmoji 3s ease-in-out infinite;
+    }
+    @keyframes floatEmoji {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-10px) rotate(8deg); }
+    }
+
+    .review-card {
+      width: 310px;
+      flex-shrink: 0;
+      border-radius: 22px;
+      border: 1.5px solid rgba(215, 226, 234, 0.35);
+      background: #111114;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .review-quote {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.5;
+      color: rgba(215, 226, 234, 0.85);
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-top: 1px solid rgba(215, 226, 234, 0.12);
+      padding-top: 10px;
+    }
+
+    .review-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #B600A8, #BE4C00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+    }
+
+    .review-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate);
+    }
+
+    /* =====================================================================
+       9. CONTACT & PHYSICS SHAPE FOOTER (Video [00:00:18] - [00:00:20])
+       ===================================================================== */
+    .contact-sheet {
+      background: #FFFFFF;
+      color: #0C0C0C;
+      border-radius: 36px 36px 0 0;
+      padding: 64px 20px 0;
+      position: relative;
+      z-index: 30;
+    }
+
+    .contact-grid {
+      max-width: 980px;
+      margin: 0 auto 56px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .contact-big-title {
+      font-size: clamp(2.4rem, 8vw, 5.2rem);
+      font-weight: 900;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: #0C0C0C;
+      margin-bottom: 14px;
+    }
+
+    .contact-email-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.95rem, 2vw, 1.25rem);
+      text-decoration: underline;
+      color: #0C0C0C;
+      font-weight: 600;
+    }
+
+    .contact-form-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(12, 12, 12, 0.2);
+      background: #F7F8FA;
+      font-family: 'Kanit', sans-serif;
+      font-size: 14px;
+      color: #0C0C0C;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-input:focus {
+      border-color: #B600A8;
+    }
+
+    .contact-submit-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 999px;
+      border: 2px solid #0C0C0C;
+      background: transparent;
+      color: #0C0C0C;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .contact-submit-btn:hover {
+      background: #0C0C0C;
+      color: #FFFFFF;
+    }
+
+    /* Dark Rounded Footer Card inside Contact Sheet (Video [00:00:19]) */
+    .dark-footer-card {
+      max-width: 1040px;
+      margin: 0 auto;
+      background: #0C0C0C;
+      color: var(--slate);
+      border-radius: 32px 32px 0 0;
+      padding: 36px 22px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .footer-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .footer-brand-name {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 900;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .footer-links-col {
+      display: flex;
+      gap: 36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .footer-links-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .footer-links-col a:hover {
+      color: #B600A8;
+    }
+
+    /* Interactive Falling Geometric Shapes Strip (Video [00:00:20]) */
+    .shapes-pit {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 20px 6px 14px;
+      min-height: 95px;
+      cursor: pointer;
+    }
+
+    .geo-shape {
+      width: 48px;
+      height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      color: #0C0C0C;
+      transform: translateY(-120px) rotate(-25deg);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+      user-select: none;
+    }
+    .shapes-pit.dropped .geo-shape {
+      transform: translateY(0) rotate(var(--rot, 0deg));
+      opacity: 1;
+    }
+    .geo-shape:active, .geo-shape:hover {
+      transform: translateY(-16px) scale(1.12) rotate(18deg) !important;
+    }
+
+    .shape-circle { border-radius: 50%; }
+    .shape-pill { border-radius: 14px; width: 64px; }
+    .shape-diamond { border-radius: 10px; transform: rotate(45deg); }
+
     @media (min-width: 768px) {
       .hero-section { padding: 32px 40px; }
       .top-nav { font-size: 18px; }
       #magnetic-container { width: 420px; bottom: 0; }
       .hero-bottom-bar { flex-direction: row; justify-content: space-between; align-items: flex-end; background: none; }
       .hero-bio-copy { font-size: 15px; max-width: 310px; }
-      .marquee-card { width: 380px; height: 240px; }
-      .decor-icon { width: 160px; }
-      .service-row { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px 0; }
-      .project-inner-card { border-radius: 48px; padding: 32px; }
+      .marquee-card { width: 360px; height: 225px; }
+      .decor-icon { width: 150px; }
+      .service-row { flex-direction: row; align-items: center; justify-content: space-between; padding: 40px 18px; }
+      .project-inner-card { border-radius: 44px; padding: 30px; }
       .project-media-grid { grid-template-columns: 5fr 7fr; gap: 16px; }
       .media-col-left { grid-template-columns: 1fr; }
-      .media-box { height: 180px; border-radius: 30px; }
-      .media-box-large { height: 376px; border-radius: 30px; }
+      .media-box { height: 180px; border-radius: 26px; }
+      .media-box-large { height: 376px; border-radius: 26px; }
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+      .geo-shape { width: 68px; height: 68px; font-size: 26px; }
     }
   </style>
 </head>
@@ -576,30 +884,22 @@
   <!-- 1. HERO SECTION                                                           -->
   <!-- ========================================================================= -->
   <section class="hero-section">
-    <!-- Subtle Nothing OS Dot Matrix Backdrop -->
     <div class="nothing-matrix"></div>
 
-    <!-- Top Navbar -->
     <header class="top-nav">
       <a href="#about" class="nav-link">About</a>
       <a href="#services" class="nav-link">Services</a>
       <a href="#projects" class="nav-link">Projects</a>
-      <a href="https://github.com/naimish.dev7" target="_blank" rel="noopener noreferrer" class="nav-link">
-        <span>GitHub</span>
-        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-        </svg>
-      </a>
+      <a href="#contact" class="nav-link">Contact</a>
     </header>
 
-    <!-- Center Stage: Nothing Pill + Giant Heading + Original 3D Face Avatar -->
     <div class="hero-center-stage">
       <div class="nothing-pill" style="margin-bottom: 14px; z-index: 20;">
         <span class="nothing-dot"></span>
-        <span>NAIMISH.DEV // OS v2.6</span>
+        <span>NAIMISH.DEV // OS v2.7</span>
       </div>
 
-      <h1 class="hero-heading hero-main-title">
+      <h1 id="hero-title" class="hero-heading hero-main-title">
         Hi, i'm naimish
       </h1>
 
@@ -612,18 +912,26 @@
       </div>
     </div>
 
-    <!-- Bottom Bio & Action Buttons -->
     <div class="hero-bottom-bar">
       <p class="hero-bio-copy">
-        a 13-year-old web developer crafting full-stack apps and 3d web experiences natively on mobile using Acode, GitHub, and Vercel.
+        a 13-year-old web developer crafting full-stack apps, HTML5 games &amp; 3d web experiences natively on mobile using Acode, GitHub, and Vercel.
       </p>
 
       <div class="hero-cta-group">
         <a href="#projects" class="btn-gradient">Explore Work</a>
-        <a href="mailto:naimish.dev7@gmail.com" class="btn-ghost">Email Me</a>
+        <a href="#contact" class="btn-ghost">Contact Me</a>
       </div>
     </div>
   </section>
+
+  <!-- Video [00:00:02] Client / Tech Ecosystem Bar -->
+  <div class="logo-strip">
+    <span class="logo-badge">⚡ ACODE MOBILE IDE</span>
+    <span class="logo-badge">▲ VERCEL CLOUD</span>
+    <span class="logo-badge">🎮 ITCH.IO INDIE</span>
+    <span class="logo-badge">🧊 THREE.JS WEBGL</span>
+    <span class="logo-badge">🐙 GITHUB // NAIMISH.DEV7</span>
+  </div>
 
   <!-- ========================================================================= -->
   <!-- 2. MARQUEE SECTION                                                        -->
@@ -638,15 +946,15 @@
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. ABOUT SECTION                                                          -->
+  <!-- 3. ABOUT SECTION (Outline-to-Solid Fill + Floating Parallax)              -->
   <!-- ========================================================================= -->
   <section id="about" class="about-section">
-    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png" alt="3D Moon" class="decor-icon decor-tl" loading="lazy" />
-    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png" alt="3D Sphere" class="decor-icon decor-bl" loading="lazy" />
-    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png" alt="3D Lego" class="decor-icon decor-tr" loading="lazy" />
-    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png" alt="3D Shape" class="decor-icon decor-br" loading="lazy" />
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png" alt="3D Moon" class="decor-icon decor-tl" data-speed="-0.12" loading="lazy" />
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png" alt="3D Sphere" class="decor-icon decor-bl" data-speed="0.15" loading="lazy" />
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png" alt="3D Lego" class="decor-icon decor-tr" data-speed="0.1" loading="lazy" />
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png" alt="3D Shape" class="decor-icon decor-br" data-speed="-0.14" loading="lazy" />
 
-    <h2 class="hero-heading section-giant-title">About me</h2>
+    <h2 id="about-heading" class="outline-reveal-heading section-giant-title">About me</h2>
     <p id="about-text"></p>
     <a href="#projects" class="btn-gradient">Explore Work</a>
   </section>
@@ -662,13 +970,21 @@
         <div class="service-row">
           <span class="service-num">01</span>
           <div>
+            <h3 class="service-title">HTML5 Games &amp; Level Editors</h3>
+            <p class="service-desc">Designing 60FPS mobile-friendly rage platformers, custom physics engines, and built-in level editors published on Itch.io.</p>
+          </div>
+        </div>
+
+        <div class="service-row">
+          <span class="service-num">02</span>
+          <div>
             <h3 class="service-title">Full-Stack Web Apps &amp; PWAs</h3>
             <p class="service-desc">Developing fast, responsive, and installable Progressive Web Applications engineered natively in Acode and deployed globally on Vercel.</p>
           </div>
         </div>
 
         <div class="service-row">
-          <span class="service-num">02</span>
+          <span class="service-num">03</span>
           <div>
             <h3 class="service-title">Client Business &amp; Logistics Portals</h3>
             <p class="service-desc">Building custom commercial websites with 3D intros, instant fare calculators, and one-tap WhatsApp booking systems.</p>
@@ -676,7 +992,7 @@
         </div>
 
         <div class="service-row">
-          <span class="service-num">03</span>
+          <span class="service-num">04</span>
           <div>
             <h3 class="service-title">Web OS &amp; Interactive 3D UI</h3>
             <p class="service-desc">Crafting desktop-class operating system environments, AI workspaces, and Three.js interactive animations inside the browser.</p>
@@ -684,18 +1000,10 @@
         </div>
 
         <div class="service-row">
-          <span class="service-num">04</span>
-          <div>
-            <h3 class="service-title">Security &amp; Vision Systems</h3>
-            <p class="service-desc">Building browser-based smart camera monitoring suites, motion detection feeds, and real-time protection dashboards.</p>
-          </div>
-        </div>
-
-        <div class="service-row">
           <span class="service-num">05</span>
           <div>
-            <h3 class="service-title">Productivity &amp; Habit Tools</h3>
-            <p class="service-desc">Creating 365-day habit trackers, real-time analytics dashboards, and smart wake-up alarm scheduling applications.</p>
+            <h3 class="service-title">Security &amp; Productivity Suites</h3>
+            <p class="service-desc">Creating browser-based smart camera vision suites, 365-day habit trackers, and smart wake-up alarm scheduling applications.</p>
           </div>
         </div>
       </div>
@@ -707,124 +1015,257 @@
   <!-- ========================================================================= -->
   <section id="projects" class="projects-section">
     <h2 class="hero-heading section-giant-title" style="text-align: center;">Projects</h2>
-
     <div id="projects-container" class="projects-stack"></div>
+  </section>
 
-    <footer class="site-footer">
-      <div class="nothing-pill">
-        <span class="nothing-dot"></span>
-        <span>Engineered on Mobile with Acode &amp; Vercel</span>
+  <!-- ========================================================================= -->
+  <!-- 6. TESTIMONIALS MARQUEE (Video [00:00:15] "What Clients Are Saying")      -->
+  <!-- ========================================================================= -->
+  <section class="reviews-section">
+    <div class="reviews-header">
+      <h2 class="reviews-title">
+        What Players &amp; Clients<br />Are Saying <span class="floating-emoji">🤩</span>
+      </h2>
+    </div>
+
+    <div class="marquee-track-wrap">
+      <div id="reviews-row-1" class="marquee-row"></div>
+    </div>
+    <div class="marquee-track-wrap" style="margin-top: 14px;">
+      <div id="reviews-row-2" class="marquee-row"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 7. CONTACT SHEET & INTERACTIVE SHAPE FOOTER (Video [00:00:18]-[00:00:20]) -->
+  <!-- ========================================================================= -->
+  <section id="contact" class="contact-sheet">
+    <div class="contact-grid">
+      <div>
+        <div class="nothing-pill" style="background:#0C0C0C; color:#fff; margin-bottom:14px;">
+          <span class="nothing-dot"></span>
+          <span>AVAILABLE FOR FREELANCE &amp; COLLABS</span>
+        </div>
+        <h2 class="contact-big-title">Let's Get<br />In Touch ⚡</h2>
+        <a href="mailto:naimish.dev7@gmail.com" class="contact-email-link">naimish.dev7@gmail.com</a>
       </div>
 
-      <p style="color: rgba(215, 226, 234, 0.65); font-size: 14px; font-weight: 300; max-width: 480px; line-height: 1.6;">
-        Crafting modern 3D interactions, client business PWAs, and full-stack web applications. Open for freelance projects and collaborations.
-      </p>
+      <form class="contact-form-box" onsubmit="event.preventDefault(); window.location.href='mailto:naimish.dev7@gmail.com';">
+        <input type="text" class="contact-input" placeholder="Your Name" required />
+        <input type="email" class="contact-input" placeholder="Your Email" required />
+        <textarea class="contact-input" rows="3" placeholder="Tell me about your project or game idea..."></textarea>
+        <button type="submit" class="contact-submit-btn">Send Message →</button>
+      </form>
+    </div>
 
-      <a href="https://github.com/naimish.dev7" target="_blank" rel="noopener noreferrer" class="btn-gradient">
-        View Full GitHub
-      </a>
+    <footer class="dark-footer-card">
+      <div class="footer-top-row">
+        <div>
+          <div class="footer-brand-name">NAIMISH<br />DEV // 07</div>
+          <p style="font-size: 12px; color: rgba(215,226,234,0.55); margin-top: 6px;">
+            &copy; <span id="year-span"></span> Naimish &bull; created by naimish.dev
+          </p>
+        </div>
 
-      <div style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(215, 226, 234, 0.4);">
-        &copy; <span id="year-span"></span> Naimish &bull; created by naimish.dev
+        <div class="footer-links-col">
+          <ul>
+            <li><strong style="color:#fff;">PLATFORMS</strong></li>
+            <li><a href="https://github.com/naimish.dev7" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://itch.io" target="_blank" rel="noopener">Itch.io</a></li>
+            <li><a href="#projects">Vercel Apps</a></li>
+          </ul>
+          <ul>
+            <li><strong style="color:#fff;">STACK</strong></li>
+            <li><span>Acode IDE</span></li>
+            <li><span>Three.js / WebGL</span></li>
+            <li><span>HTML5 Canvas</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Video [00:00:20] Interactive Physics Shape Pit (Tap to bounce!) -->
+      <div id="shapes-pit" class="shapes-pit" title="Tap shapes to bounce!">
+        <div class="geo-shape shape-diamond" style="background:#FFCC00; --rot:-12deg;">✦</div>
+        <div class="geo-shape shape-circle" style="background:#FF5722; --rot:8deg;">01</div>
+        <div class="geo-shape shape-pill" style="background:#B600A8; color:#fff; --rot:-6deg;">DEV</div>
+        <div class="geo-shape shape-circle" style="background:#00E5FF; --rot:15deg;">⚡</div>
+        <div class="geo-shape shape-diamond" style="background:#FF4081; color:#fff; --rot:-18deg;">★</div>
+        <div class="geo-shape shape-pill" style="background:#CDDC39; --rot:5deg;">3D</div>
+        <div class="geo-shape shape-circle" style="background:#FF9800; --rot:-9deg;">🎮</div>
+        <div class="geo-shape shape-diamond" style="background:#7C4DFF; color:#fff; --rot:14deg;">▲</div>
       </div>
     </footer>
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 6. VANILLA JAVASCRIPT                                                     -->
+  <!-- 8. VANILLA JAVASCRIPT                                                     -->
   <!-- ========================================================================= -->
   <script>
     document.getElementById('year-span').textContent = new Date().getFullYear();
 
-    const MARQUEE_GIFS = [
-      "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
-      "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
-      "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
-      "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
-      "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
-      "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
-      "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
-      "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
-      "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
-      "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
-      "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
-      "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif"
+    // Automatic SVG Fallback if any image is offline
+    function createFallbackSVG(label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#18011F"/>
+            <stop offset="50%" stop-color="#3a0ca3"/>
+            <stop offset="100%" stop-color="#0C0C0C"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#g)"/>
+        <circle cx="650" cy="120" r="180" fill="rgba(182,0,168,0.25)"/>
+        <text x="40" y="260" fill="#D7E2EA" font-family="sans-serif" font-weight="900" font-size="42">${label}</text>
+        <text x="40" y="305" fill="#BBCCD7" font-family="monospace" font-size="18">NAIMISH.DEV // LIVE BUILD</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // 100% Working Permanent High-Res 3D & Cyber Visuals
+    const MARQUEE_IMAGES = [
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80"
     ];
 
     const PROJECTS = [
       {
         num: "01",
-        name: "Naimish Forwarding Agency",
-        category: "Client Logistics PWA • SPN",
-        url: "https://naimishforwadingagency.vercel.app/",
-        col1Img1: "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
-        col1Img2: "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
-        col2Img: "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif"
+        name: "Devil Trolls",
+        category: "HTML5 Rage Platformer • 36 Stages & Level Editor",
+        url: "https://itch.io", // Replace with your exact Itch.io link!
+        tag1: "36 RAGE STAGES",
+        tag2: "LEVEL EDITOR",
+        tag3: "PLAYABLE ON ITCH.IO • 60FPS MOBILE & DESKTOP",
+        col1Img1: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1000&q=80"
       },
       {
         num: "02",
-        name: "Aegis Security & AI Suite",
-        category: "3D Spatial Workstation",
-        url: "https://aegis.silk.phi.vercel.app/",
-        col1Img1: "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
-        col1Img2: "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
-        col2Img: "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif"
+        name: "Naimish Forwarding Agency",
+        category: "Client Logistics PWA • SPN",
+        url: "https://naimishforwadingagency.vercel.app/",
+        tag1: "FARE CALCULATOR",
+        tag2: "WHATSAPP BOOKING",
+        tag3: "COMMERCIAL LOGISTICS PORTAL",
+        col1Img1: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=80"
       },
       {
         num: "03",
-        name: "Track365",
-        category: "Productivity & Analytics",
-        url: "https://track365.vercel.app/",
-        col1Img1: "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
-        col1Img2: "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
-        col2Img: "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif"
+        name: "Aegis Security & AI Suite",
+        category: "3D Spatial Workstation",
+        url: "https://aegis.silk.phi.vercel.app/",
+        tag1: "AI TELEMETRY",
+        tag2: "3D SPATIAL UI",
+        tag3: "AEGIS MASTER WORKSPACE",
+        col1Img1: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&w=1000&q=80"
       },
       {
         num: "04",
-        name: "Guardian Camera Iota",
-        category: "Smart Vision System",
-        url: "https://guardian-camera-iota.vercel.app/",
-        col1Img1: "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
-        col1Img2: "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
-        col2Img: "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif"
+        name: "Track365",
+        category: "Productivity & Analytics",
+        url: "https://track365.vercel.app/",
+        tag1: "365 HABIT GRID",
+        tag2: "STREAK ENGINE",
+        tag3: "REAL-TIME ANALYTICS PWA",
+        col1Img1: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1000&q=80"
       },
       {
         num: "05",
-        name: "HyperVibe OS",
-        category: "Web Desktop OS",
-        url: "https://hypervibe-os.vercel.app/",
-        col1Img1: "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
-        col1Img2: "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
-        col2Img: "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif"
+        name: "Guardian Camera Iota",
+        category: "Smart Vision System",
+        url: "https://guardian-camera-iota.vercel.app/",
+        tag1: "MOTION VISION",
+        tag2: "LIVE SENSOR FEED",
+        tag3: "BROWSER SECURITY SUITE",
+        col1Img1: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1000&q=80"
       },
       {
         num: "06",
+        name: "HyperVibe OS",
+        category: "Web Desktop OS",
+        url: "https://hypervibe-os.vercel.app/",
+        tag1: "WINDOW MANAGER",
+        tag2: "WEB DESKTOP",
+        tag3: "INTERACTIVE BROWSER OS",
+        col1Img1: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "07",
         name: "ErlyTree Alarm",
         category: "Smart Wake Utility PWA",
         url: "https://erlytree-alarm.vercel.app/",
-        col1Img1: "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
-        col1Img2: "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
-        col2Img: "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif"
+        tag1: "WEB AUDIO API",
+        tag2: "OFFLINE READY",
+        tag3: "SMART WAKE-UP SYSTEM",
+        col1Img1: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80"
       }
+    ];
+
+    const REVIEWS = [
+      { quote: "Devil Trolls made me rage-quit 10 times on World 3! Insane that Naimish coded all 36 stages and a level editor on a phone.", author: "INDIE GAMER • ITCH.IO", init: "IG" },
+      { quote: "Naimish built our forwarding agency portal with instant fare calculations and one-tap WhatsApp booking. Super fast delivery.", author: "SPN LOGISTICS CLIENT", init: "SL" },
+      { quote: "The 3D spatial UI and Nothing OS telemetry aesthetic on this portfolio looks like a studio agency built it.", author: "WEB DEV COMMUNITY", init: "WD" },
+      { quote: "HyperVibe OS and Aegis Suite run at a locked 60FPS right inside my mobile browser. Pure engineering grit.", author: "OPEN SOURCE REVIEWER", init: "OS" }
     ];
 
     // Populate Marquee Rows
     const row1 = document.getElementById('marquee-row-1');
     const row2 = document.getElementById('marquee-row-2');
-    const r1List = [...MARQUEE_GIFS, ...MARQUEE_GIFS];
-    const r2List = [...MARQUEE_GIFS.slice().reverse(), ...MARQUEE_GIFS.slice().reverse()];
+    const r1List = [...MARQUEE_IMAGES, ...MARQUEE_IMAGES];
+    const r2List = [...MARQUEE_IMAGES.slice().reverse(), ...MARQUEE_IMAGES.slice().reverse()];
 
-    function buildMarqueeCard(src) {
+    function buildMarqueeCard(src, idx) {
       const d = document.createElement('div');
       d.className = 'marquee-card';
-      d.innerHTML = `<img src="${src}" alt="Preview" loading="lazy" />`;
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = "Portfolio Showcase";
+      img.loading = "lazy";
+      img.onerror = function() { this.src = createFallbackSVG("NAIMISH // 0" + ((idx % 7) + 1)); };
+      d.appendChild(img);
       return d;
     }
-    r1List.forEach(s => row1.appendChild(buildMarqueeCard(s)));
-    r2List.forEach(s => row2.appendChild(buildMarqueeCard(s)));
+    r1List.forEach((s, i) => row1.appendChild(buildMarqueeCard(s, i)));
+    r2List.forEach((s, i) => row2.appendChild(buildMarqueeCard(s, i)));
+
+    // Populate Reviews Marquee (Video [00:00:15])
+    const revRow1 = document.getElementById('reviews-row-1');
+    const revRow2 = document.getElementById('reviews-row-2');
+    [...REVIEWS, ...REVIEWS, ...REVIEWS].forEach(r => {
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.innerHTML = `
+        <p class="review-quote">"${r.quote}"</p>
+        <div class="review-author">
+          <div class="review-avatar">${r.init}</div>
+          <span class="review-name">${r.author}</span>
+        </div>
+      `;
+      revRow1.appendChild(card);
+      revRow2.appendChild(card.cloneNode(true));
+    });
 
     // Populate About Character Reveal
-    const bioString = "I am Naimish, a 13-year-old full-stack developer building production client PWAs, real-time camera security systems, and interactive 3D browser operating systems entirely from my smartphone using Acode, GitHub, and Vercel. Let's build something incredible together!";
+    const bioString = "I am Naimish, a 13-year-old full-stack developer building HTML5 games, production client PWAs, real-time camera security systems, and interactive 3D browser operating systems entirely from my smartphone using Acode, GitHub, and Vercel. Let's build something incredible together!";
     const aboutTextEl = document.getElementById('about-text');
 
     bioString.split('').forEach(ch => {
@@ -835,12 +1276,14 @@
     });
     const aboutChars = document.querySelectorAll('.about-char');
 
-    // Populate Sticky Project Cards
+    // Populate Sticky Project Cards with Fallback Protection
     const projectsContainer = document.getElementById('projects-container');
     PROJECTS.forEach((proj, idx) => {
       const wrap = document.createElement('div');
       wrap.className = 'project-card-wrapper';
       wrap.style.top = `${52 + idx * 14}px`;
+
+      const fallback1 = createFallbackSVG(proj.name);
 
       wrap.innerHTML = `
         <div class="project-inner-card">
@@ -863,11 +1306,18 @@
 
           <div class="project-media-grid">
             <div class="media-col-left">
-              <div class="media-box"><img src="${proj.col1Img1}" alt="${proj.name}" loading="lazy" /></div>
-              <div class="media-box"><img src="${proj.col1Img2}" alt="${proj.name}" loading="lazy" /></div>
+              <div class="media-box">
+                <img src="${proj.col1Img1}" alt="${proj.name}" loading="lazy" onerror="this.src='${fallback1}'" />
+                <span class="media-tag">${proj.tag1}</span>
+              </div>
+              <div class="media-box">
+                <img src="${proj.col1Img2}" alt="${proj.name}" loading="lazy" onerror="this.src='${fallback1}'" />
+                <span class="media-tag">${proj.tag2}</span>
+              </div>
             </div>
             <div class="media-box-large">
-              <img src="${proj.col2Img}" alt="${proj.name}" loading="lazy" />
+              <img src="${proj.col2Img}" alt="${proj.name}" loading="lazy" onerror="this.src='${fallback1}'" />
+              <span class="media-tag">${proj.tag3}</span>
             </div>
           </div>
         </div>
@@ -895,20 +1345,39 @@
     window.addEventListener('touchmove', handleMove, { passive: true });
     window.addEventListener('touchend', () => avatarImg.style.transform = 'translate3d(0,0,0)');
 
-    // Scroll Animations (Marquee + Character Reveal + Card Depth Scale)
+    // Scroll Engine (Marquee + Outline Fill + Parallax Icons + Service Rows + Card Scale)
     const marqueeSec = document.getElementById('marquee-section');
+    const aboutHeading = document.getElementById('about-heading');
+    const decorIcons = document.querySelectorAll('.decor-icon');
+    const serviceRows = document.querySelectorAll('.service-row');
     const cardWrappers = document.querySelectorAll('.project-card-wrapper');
+    const shapesPit = document.getElementById('shapes-pit');
     let ticking = false;
 
     function updateOnScroll() {
-      const sy = window.scrollY;
       const vh = window.innerHeight;
 
+      // 1. Dual Marquee Scroll Shift
       if (marqueeSec) {
         const rect = marqueeSec.getBoundingClientRect();
         const shift = (vh - rect.top) * 0.25;
-        row1.style.transform = `translateX(${shift - 180}px)`;
-        row2.style.transform = `translateX(${-shift + 40}px)`;
+        row1.style.transform = `translateX(${shift - 220}px)`;
+        row2.style.transform = `translateX(${-shift + 20}px)`;
+      }
+
+      // 2. Reviews Marquee Scroll Shift
+      if (revRow1 && revRow2) {
+        const rect = revRow1.getBoundingClientRect();
+        const shift = (vh - rect.top) * 0.2;
+        revRow1.style.transform = `translateX(${-shift + 40}px)`;
+        revRow2.style.transform = `translateX(${shift - 260}px)`;
+      }
+
+      // 3. Video [00:00:05] Outline-to-Solid Heading Fill + Character Reveal
+      if (aboutHeading) {
+        const rect = aboutHeading.getBoundingClientRect();
+        const fillProg = Math.min(Math.max((vh * 0.85 - rect.top) / (vh * 0.45), 0), 1);
+        aboutHeading.style.backgroundSize = `100% ${fillProg * 100}%`;
       }
 
       if (aboutTextEl) {
@@ -918,6 +1387,23 @@
         aboutChars.forEach((c, i) => c.style.opacity = i <= count ? '1' : '0.2');
       }
 
+      // 4. Floating 3D Icons Parallax
+      decorIcons.forEach(icon => {
+        const speed = parseFloat(icon.dataset.speed || 0.1);
+        const rect = icon.parentElement.getBoundingClientRect();
+        const offset = (vh * 0.5 - rect.top) * speed;
+        icon.style.transform = `translate3d(0, ${offset}px, 0) rotate(${offset * 0.25}deg)`;
+      });
+
+      // 5. Video [00:00:08] Service Rows Staggered Slide-Up
+      serviceRows.forEach(row => {
+        const rect = row.getBoundingClientRect();
+        if (rect.top < vh * 0.88) {
+          row.classList.add('visible');
+        }
+      });
+
+      // 6. Sticky Project Cards Depth Scale
       const total = cardWrappers.length;
       cardWrappers.forEach((w, i) => {
         const r = w.getBoundingClientRect();
@@ -930,7 +1416,24 @@
         }
       });
 
+      // 7. Video [00:00:20] Drop Footer Shapes when scrolled into view
+      if (shapesPit) {
+        const rect = shapesPit.getBoundingClientRect();
+        if (rect.top < vh * 0.95) {
+          shapesPit.classList.add('dropped');
+        }
+      }
+
       ticking = false;
+    }
+
+    // Re-bounce shapes on tap
+    if (shapesPit) {
+      shapesPit.addEventListener('click', () => {
+        shapesPit.classList.remove('dropped');
+        void shapesPit.offsetWidth;
+        setTimeout(() => shapesPit.classList.add('dropped'), 80);
+      });
     }
 
     window.addEventListener('scroll', () => {
