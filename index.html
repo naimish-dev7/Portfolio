@@ -36,14 +36,14 @@
       background-color: var(--bg-dark);
       color: var(--slate);
       font-family: 'Kanit', sans-serif;
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
     }
 
     body {
       background-color: var(--bg-dark);
       color: var(--slate);
-      overflow-x: hidden;
+      overflow-x: clip;
       width: 100%;
       user-select: none;
       -webkit-font-smoothing: antialiased;
@@ -83,6 +83,7 @@
       background-size: 100% 0%;
       background-position: 0 100%;
       -webkit-background-clip: text;
+      background-clip: text;
       transition: background-size 0.15s ease-out;
     }
 
@@ -128,6 +129,11 @@
     }
     .btn-ghost:hover, .btn-ghost:active {
       background-color: rgba(215, 226, 234, 0.14);
+    }
+    .btn-ghost-repo {
+      border-color: rgba(215, 226, 234, 0.35);
+      color: rgba(215, 226, 234, 0.85);
+      padding: 10px 16px;
     }
 
     /* Nothing OS Dot Matrix Background Layer */
@@ -533,6 +539,13 @@
       display: flex;
       align-items: center;
       gap: 12px;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
     .project-num {
@@ -1070,7 +1083,7 @@
         <div class="footer-links-col">
           <ul>
             <li><strong style="color:#fff;">PLATFORMS</strong></li>
-            <li><a href="https://github.com/naimish.dev7" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://github.com/naimish-dev7" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://itch.io" target="_blank" rel="noopener">Itch.io</a></li>
             <li><a href="#projects">Vercel Apps</a></li>
           </ul>
@@ -1151,6 +1164,7 @@
         name: "Naimish Forwarding Agency",
         category: "Client Logistics PWA • SPN",
         url: "https://naimishforwadingagency.vercel.app/",
+        repo: "https://github.com/naimish-dev7/Naimish-forwarding-agency-",
         tag1: "FARE CALCULATOR",
         tag2: "WHATSAPP BOOKING",
         tag3: "COMMERCIAL LOGISTICS PORTAL",
@@ -1163,6 +1177,7 @@
         name: "Aegis Security & AI Suite",
         category: "3D Spatial Workstation",
         url: "https://aegis.silk.phi.vercel.app/",
+        repo: "https://github.com/naimish-dev7/A.E.G.I.S",
         tag1: "AI TELEMETRY",
         tag2: "3D SPATIAL UI",
         tag3: "AEGIS MASTER WORKSPACE",
@@ -1175,6 +1190,7 @@
         name: "Track365",
         category: "Productivity & Analytics",
         url: "https://track365.vercel.app/",
+        repo: "https://github.com/naimish-dev7/Track365",
         tag1: "365 HABIT GRID",
         tag2: "STREAK ENGINE",
         tag3: "REAL-TIME ANALYTICS PWA",
@@ -1187,6 +1203,7 @@
         name: "Guardian Camera Iota",
         category: "Smart Vision System",
         url: "https://guardian-camera-iota.vercel.app/",
+        repo: "https://github.com/naimish-dev7/guardian-camera",
         tag1: "MOTION VISION",
         tag2: "LIVE SENSOR FEED",
         tag3: "BROWSER SECURITY SUITE",
@@ -1211,12 +1228,91 @@
         name: "ErlyTree Alarm",
         category: "Smart Wake Utility PWA",
         url: "https://erlytree-alarm.vercel.app/",
+        repo: "https://github.com/naimish-dev7/ErlyTree",
         tag1: "WEB AUDIO API",
         tag2: "OFFLINE READY",
         tag3: "SMART WAKE-UP SYSTEM",
         col1Img1: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80",
         col1Img2: "https://images.unsplash.com/photo-1495364141860-b0d03eccd065?auto=format&fit=crop&w=800&q=80",
         col2Img: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "08",
+        name: "VoxFlow",
+        category: "Editorial AI Voice-to-Text PWA • Floating Studio",
+        url: "https://voxflow-ai-snowy.vercel.app",
+        repo: "https://github.com/naimish-dev7/voxflow-ai",
+        tag1: "WHISPER MODE",
+        tag2: "LIVE COURSE-CORRECT",
+        tag3: "ENGLISH • HINDI • HINGLISH FLOATING DICTATION STUDIO",
+        col1Img1: "https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "09",
+        name: "BharatPin 3D",
+        category: "3D India Navigation & DIGIPIN PWA • MapLibre GL",
+        url: "https://bharatpin-3d.vercel.app/",
+        repo: "https://github.com/naimish-dev7/bharatpin-3d",
+        tag1: "10-CHAR DIGIPIN",
+        tag2: "GEOTAG CAMERA",
+        tag3: "3D BUILDINGS • SATELLITE • ₹ TOLL & ROUTE ENGINE",
+        col1Img1: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "10",
+        name: "Laundry Rush: Lost Phone",
+        category: "Three.js PBR 3D Game • Signal Proximity Hunter",
+        url: "https://laundryrush-sand.vercel.app",
+        repo: "https://github.com/naimish-dev7/LAUNDRY-RUSH-LOST-PHONE",
+        tag1: "11 PBR .GLB MODELS",
+        tag2: "SWIPE PHYSICS",
+        tag3: "60FPS WEBGL2 FIRST-PERSON 3D LAUNDRY HUNT",
+        col1Img1: "https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1545173168-9f1947eebb7f?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "11",
+        name: "AirThrow",
+        category: "Spatial WebRTC Quick Share PWA • PeerJS",
+        url: "https://airthorww.vercel.app",
+        repo: "https://github.com/naimish-dev7/Airthrow-",
+        tag1: "P2P WEBRTC",
+        tag2: "4-DIGIT PIN + QR",
+        tag3: "8+ SPATIAL FLICK & QUICK FILE SHARE MODES",
+        col1Img1: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "12",
+        name: "WeatherSphere 3D",
+        category: "3D Atmospheric Telemetry PWA • Open-Meteo",
+        url: "https://weather-sphere-ruddy.vercel.app",
+        repo: "https://github.com/naimish-dev7/WeatherSphere3d",
+        tag1: "3D DIORAMA",
+        tag2: "LIVE AQI + UV",
+        tag3: "15-DAY FORECAST • HOURLY CURVE & SOLAR ARC",
+        col1Img1: "https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1592210454359-9043f067919b?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        num: "13",
+        name: "TeamDots OS",
+        category: "Multi-Agent AI Workspace • Voice Debate & CLI",
+        url: "https://teamdots-roan.vercel.app",
+        repo: "https://github.com/naimish-dev7/TeamDots",
+        tag1: "4 AI COWORKERS",
+        tag2: "VOICE STUDIO",
+        tag3: "GEMINI • GROQ • MEMORY VAULT & WEBHOOK CONNECTORS",
+        col1Img1: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80",
+        col1Img2: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+        col2Img: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1000&q=80"
       }
     ];
 
@@ -1278,12 +1374,21 @@
 
     // Populate Sticky Project Cards with Fallback Protection
     const projectsContainer = document.getElementById('projects-container');
+    const stickyStep = Math.min(14, Math.floor(96 / Math.max(1, PROJECTS.length - 1)));
     PROJECTS.forEach((proj, idx) => {
       const wrap = document.createElement('div');
       wrap.className = 'project-card-wrapper';
-      wrap.style.top = `${52 + idx * 14}px`;
+      wrap.style.top = `${52 + idx * stickyStep}px`;
 
       const fallback1 = createFallbackSVG(proj.name);
+      const repoBtn = proj.repo
+        ? `<a href="${proj.repo}" target="_blank" rel="noopener noreferrer" class="btn-ghost btn-ghost-repo">
+             <span>GitHub</span>
+             <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+               <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+             </svg>
+           </a>`
+        : '';
 
       wrap.innerHTML = `
         <div class="project-inner-card">
@@ -1296,12 +1401,15 @@
               </div>
             </div>
 
-            <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
-              <span>Live Project</span>
-              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-              </svg>
-            </a>
+            <div class="project-actions">
+              <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="btn-ghost">
+                <span>Live Project</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                </svg>
+              </a>
+              ${repoBtn}
+            </div>
           </div>
 
           <div class="project-media-grid">
@@ -1405,11 +1513,14 @@
 
       // 6. Sticky Project Cards Depth Scale
       const total = cardWrappers.length;
+      const scaleStep = Math.min(0.025, 0.18 / Math.max(1, total - 1));
       cardWrappers.forEach((w, i) => {
+        const stickyTop = 52 + i * stickyStep;
         const r = w.getBoundingClientRect();
-        const minScale = 1 - (total - 1 - i) * 0.025;
-        if (r.top <= 75 + i * 14) {
-          const p = Math.min(Math.max((90 - r.top) / 350, 0), 1);
+        const minScale = 1 - (total - 1 - i) * scaleStep;
+        if (i < total - 1 && r.top <= stickyTop + 24) {
+          const nextRect = cardWrappers[i + 1].getBoundingClientRect();
+          const p = Math.min(Math.max((stickyTop + 420 - nextRect.top) / 420, 0), 1);
           w.style.transform = `scale(${1 - (1 - minScale) * p})`;
         } else {
           w.style.transform = 'scale(1)';
